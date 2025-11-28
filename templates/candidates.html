@@ -40,14 +40,14 @@
             <div class="col-md-6 mb-4">
                 <div class="candidate-card">
                     <div class="card-ids">
-                        <p>User ID: {{ candidate[0] }}</p>
-                        <p>Job ID: {{ candidate[6] }}</p>
+                        <p>User ID: {{ candidate['id'] }}</p>
+                        <p>Job ID: {{ candidate['job_id'] }}</p>
                     </div>
-                    <h4 class="card-title">{{ candidate[1] }}</h4> <!-- Name -->
-                    <p class="card-text">User email: {{ candidate[2] }}</p>
-                    <p class="card-text">Job title: {{ candidate[4] }}</p>
-                    <p class="card-text">Experience: {{ candidate[3] }} years</p>
-                    <p class="card-text">Skills: {{ candidate[5] }}</p>
+                    <h4 class="card-title">{{ candidate['name'] }}</h4> <!-- Name -->
+                    <p class="card-text">User email: {{ candidate['email'] }}</p>
+                    <p class="card-text">Job title: {{ candidate['designation'] }}</p>
+                    <p class="card-text">Experience: {{ candidate['experience'] }} years</p>
+                    <p class="card-text">Skills: {{ candidate['skills'] }}</p>
                 </div>
             </div>
             {% else %}
