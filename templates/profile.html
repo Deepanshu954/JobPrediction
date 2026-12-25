@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<article class="narrow">
+    <h2>Hello, {{ user.name }}!</h2>
+    <dl>
+        <dt>Username</dt><dd>{{ user.username }}</dd>
+        <dt>Email</dt><dd>{{ user.email }}</dd>
+        <dt>Experience</dt><dd>{{ user.experience }} years</dd>
+        <dt>Job title</dt><dd>{{ user.designation }}</dd>
+        <dt>Skills</dt><dd>{{ user.skills }}</dd>
+    </dl>
+    <a href="{{ url_for('recommendations') }}" role="button">Find jobs for me</a>
+</article>
+{% endblock %}

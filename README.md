@@ -1,76 +1,67 @@
-# Job Prediction & Recommendation System
+# Job Finder
 
-A Flask-based application that recommends jobs based on user skills, designation, and experience. It also allows recruiters to view eligible candidates.
+A Flask app that recommends jobs. Applicants enter their skills, job title and experience and get the ten best matches from 9,598 job ads. Companies log in and see the applicants who match their ads.
 
-## Features
+| Jobs for an applicant | Applicants for a company |
+| :--: | :--: |
+| ![Cards with job title, company, experience, salary and skills](docs/images/recommendations.png) | ![Cards with name, job title, experience, skills and email address](docs/images/applicants.png) |
 
-- **User Module**:
-  - Signup/Login
-  - View Profile
-  - Get Job Recommendations (Content-based filtering)
-- **Recruiter Module**:
-  - Company Login
-  - View Job Postings
-  - View Eligible Candidates
-- **Database**: MySQL (migrated from SQLite)
+## How a match is found
 
-## Prerequisites
+```mermaid
+flowchart LR
+    P["Profile"] --> S["Skills<br/>TF-IDF, cosine similarity"]
+    P --> T["Job title<br/>TF-IDF, cosine similarity"]
+    P --> X["Experience<br/>inside the wanted range?"]
+    S --> A["Average"]
+    T --> A
+    A --> M["Average × experience"]
+    X --> M
+    M --> R["Ten best jobs"]
+```
 
-- Python 3.8+
-- MySQL Server
+- **TF-IDF** gives rare words more weight than common ones, so "Kubernetes" says more about a job than "development".
+- Names such as `C++`, `C#` and `.NET` count as whole words. The standard settings of scikit-learn would drop their signs.
+- Jobs that share no word with the profile are never recommended.
 
-## Installation
+The code is in [`recommender.py`](recommender.py).
 
-1.  **Clone the repository** (if not already done).
+## Run it
 
-2.  **Set up the environment**:
-    ```bash
-    python3 -m venv venv
-    source venv/bin/activate  # On Windows: venv\Scripts\activate
-    pip install -r requirements.txt
-    ```
-
-3.  **Configure Database**:
-    - Ensure your MySQL server is running.
-    - Create a `.env` file in the root directory (copy from `.env.example`):
-      ```bash
-      cp .env.example .env
-      ```
-    - Update `.env` with your MySQL credentials:
-      ```
-      DB_HOST=localhost
-      DB_USER=root
-      DB_PASSWORD=your_password
-      DB_NAME=job_prediction
-      ```
-
-4.  **Initialize Database**:
-    The application will automatically check and create the database and tables on the first run.
-    You can also verify it manually:
-    ```bash
-    python3 verify_db.py
-    ```
-
-## Running the Application
+You need Python 3.10 or newer and a running MySQL server.
 
 ```bash
+git clone https://github.com/Deepanshu954/JobPrediction.git
+cd JobPrediction
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env      # enter your MySQL password
 python3 app.py
 ```
 
-Access the application at `http://127.0.0.1:5000`.
+Open <http://127.0.0.1:5000>. The first start creates the database and the demo companies. To log in as a company, use an ID and demo password from [`data/companies.csv`](data/companies.csv).
 
-## Project Structure
+## Tests
 
-- `app.py`: Main Flask application.
-- `database.py`: Database connection and initialization logic.
-- `jobs1.py`: Recommendation engine logic.
-- `templates/`: HTML templates.
-- `static/`: Static assets (if any).
-- `jobs_info.csv`: Dataset for jobs.
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
 
-## Technologies Used
+The tests cover the matching, sign-up, both logins and who can see which page. They use a separate MySQL database, `job_prediction_test`, and run on every pull request.
 
-- **Backend**: Flask, Python
-- **Database**: MySQL
-- **Data Science**: Pandas, Scikit-learn (TF-IDF, Cosine Similarity)
-- **Frontend**: HTML, CSS (Pico.css)
+## Files
+
+| File | Content |
+| --- | --- |
+| `app.py` | Pages and access checks |
+| `recommender.py` | Matching |
+| `database.py` | Tables and demo companies |
+| `templates/`, `static/` | HTML and CSS |
+| `data/` | Job ads and demo companies |
+
+## Limits
+
+- The job ads are a fixed list, not live data. The companies were assigned to the ads for this demo.
+- The matching compares words, not meaning: "front end" and "UI" are different things to it.
+- There is no data on which recommendations were useful, so their quality has not been measured.

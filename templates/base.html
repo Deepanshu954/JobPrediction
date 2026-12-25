@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} · Job Finder</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="container">
+        <ul>
+            <li><strong><a href="{{ url_for('welcome') }}">Job Finder</a></strong></li>
+        </ul>
+        <ul>
+            {% if session.user_id %}
+            <li><a href="{{ url_for('profile') }}">Profile</a></li>
+            <li><a href="{{ url_for('recommendations') }}">Jobs for me</a></li>
+            {% elif session.company_id %}
+            <li><a href="{{ url_for('dashboard') }}">{{ session.company }}</a></li>
+            {% endif %}
+            {% if session.user_id or session.company_id %}
+            <li><a href="{{ url_for('logout') }}">Log out</a></li>
+            {% else %}
+            <li><a href="{{ url_for('choice') }}">Log in</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    <main class="container">
+        {% for message in get_flashed_messages() %}
+        <p class="message" role="alert">{{ message }}</p>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

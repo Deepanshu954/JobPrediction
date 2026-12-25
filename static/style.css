@@ -1,0 +1,20 @@
+main.narrow, .narrow { max-width: 34rem; margin-inline: auto; }
+
+.message {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid #c62828;
+    background: rgba(198, 40, 40, 0.1);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: 1.25rem;
+}
+
+.cards article { margin: 0; }
+.cards h4 { margin-bottom: 0.25rem; }
+.cards p { margin-bottom: 0.4rem; }
+
+dt { font-weight: 600; }
+dd { margin: 0 0 0.75rem; }
